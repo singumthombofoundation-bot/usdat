@@ -6,6 +6,8 @@ import MineHeader from "./components/MineHeader";
 import BalanceCard from "./components/BalanceCard";
 import DashboardMenuItems from "./components/DashboardMenuItems";
 
+export const dynamic = "force-dynamic";
+
 export default async function MinePage() {
   const session = await getServerSession(authOptions);
   if (!session?.user) redirect("/login");
