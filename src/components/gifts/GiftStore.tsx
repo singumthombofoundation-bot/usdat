@@ -225,7 +225,7 @@ export default function GiftStore({
             <button
               onClick={handleSend}
               disabled={pending || recipients.length === 0}
-              className="w-full py-3 rounded-xl text-white text-sm font-semibold gradient-primary hover:opacity-90 active:scale-[0.99] transition-all disabled:opacity-50 inline-flex items-center justify-center gap-1.5"
+              className="w-full py-3 rounded-xl text-white text-sm font-semibold gradient-primary hover:opacity-90 active:scale-[0.99] transition-all disabled:opacity-70 inline-flex items-center justify-center gap-1.5"
             >
               <Send size={15} />
               {pending ? "Sending..." : `Send ${selected.name} · $${selected.value}`}

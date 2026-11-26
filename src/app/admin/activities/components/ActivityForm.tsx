@@ -286,24 +286,24 @@ export default function ActivityForm({ activity }: { activity?: ActivityInput })
             <button
               onClick={beginEdit}
               disabled={busy}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 disabled:opacity-50 transition-colors"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 disabled:opacity-70 transition-colors"
             >
               <Pencil size={13} /> Edit
             </button>
             <button
               onClick={extend}
               disabled={busy}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-warning/10 text-warning hover:bg-warning/20 disabled:opacity-50 transition-colors"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-warning/10 text-warning hover:bg-warning/20 disabled:opacity-70 transition-colors"
             >
               <CalendarPlus size={13} /> +7 days
             </button>
             <button
               onClick={toggleActive}
               disabled={busy}
-              className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors disabled:opacity-50 ${
+              className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors disabled:opacity-70 ${
                 activity.active
                   ? "bg-success/10 text-success hover:bg-success/20"
-                  : "bg-muted text-muted-foreground hover:bg-muted/80"
+                  : "bg-muted text-muted-foreground hover:bg-muted"
               }`}
             >
               <Power size={13} /> {busy ? "Saving..." : activity.active ? "Active" : "Inactive"}
@@ -323,7 +323,7 @@ export default function ActivityForm({ activity }: { activity?: ActivityInput })
         <button
           onClick={submit}
           disabled={busy}
-          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 disabled:opacity-50 transition-colors"
+          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 disabled:opacity-70 transition-colors"
         >
           <CalendarDays size={13} /> {busy ? "Saving..." : isCreate ? "Create activity" : "Save changes"}
         </button>
@@ -331,7 +331,7 @@ export default function ActivityForm({ activity }: { activity?: ActivityInput })
           <button
             onClick={cancelEdit}
             disabled={busy}
-            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-muted text-muted-foreground hover:bg-muted/80 disabled:opacity-50 transition-colors"
+            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-muted text-muted-foreground hover:bg-muted disabled:opacity-70 transition-colors"
           >
             Cancel
           </button>

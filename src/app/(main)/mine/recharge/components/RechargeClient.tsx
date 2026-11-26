@@ -77,7 +77,7 @@ export default function RechargeClient({ addresses }: { addresses: Record<Crypto
         </div>
         <p className="text-[11px] text-muted-foreground mb-3">{selected.network} · {selected.hint}</p>
         {address ? (
-          <div className="flex items-center gap-2 bg-muted/40 rounded-xl px-3 py-2.5">
+          <div className="flex items-center gap-2 bg-muted/80 rounded-xl px-3 py-2.5">
             <p className="text-xs font-mono break-all flex-1 text-foreground">{address}</p>
             <button onClick={copyAddress} className="p-2 rounded-lg hover:bg-primary/10 text-muted-foreground hover:text-primary flex-shrink-0" title="Copy">
               {copied ? <Check size={16} className="text-success" /> : <Copy size={16} />}
@@ -121,7 +121,7 @@ export default function RechargeClient({ addresses }: { addresses: Record<Crypto
         <button
           onClick={submit}
           disabled={pending || !address}
-          className="w-full py-3 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary-dark transition-colors disabled:opacity-60 inline-flex items-center justify-center gap-2"
+          className="w-full py-3 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary-dark transition-colors disabled:opacity-70 inline-flex items-center justify-center gap-2"
         >
           <ArrowDownToLine size={16} /> {pending ? "Submitting..." : "Submit Recharge Request"}
         </button>

@@ -91,28 +91,28 @@ export default function BalanceRow({ user }: BalanceRowProps) {
         <button
           onClick={() => runAction("freeze")}
           disabled={pending}
-          className="w-full py-2 rounded-lg text-xs font-semibold bg-warning/10 text-warning hover:bg-warning/20 disabled:opacity-50"
+          className="w-full py-2 rounded-lg text-xs font-semibold bg-warning/10 text-warning hover:bg-warning/20 disabled:opacity-70"
         >
           Freeze
         </button>
         <button
           onClick={() => runAction("deduct")}
           disabled={pending}
-          className="w-full py-2 rounded-lg text-xs font-semibold bg-destructive/10 text-destructive hover:bg-destructive/20 disabled:opacity-50"
+          className="w-full py-2 rounded-lg text-xs font-semibold bg-destructive/10 text-destructive hover:bg-destructive/20 disabled:opacity-70"
         >
           Deduct
         </button>
         <button
           onClick={() => runAction("unfreeze")}
           disabled={pending}
-          className="w-full py-2 rounded-lg text-xs font-semibold bg-success/10 text-success hover:bg-success/20 disabled:opacity-50"
+          className="w-full py-2 rounded-lg text-xs font-semibold bg-success/10 text-success hover:bg-success/20 disabled:opacity-70"
         >
           Unfreeze
         </button>
         <button
           onClick={() => runAction("add")}
           disabled={pending}
-          className="w-full py-2 rounded-lg text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 disabled:opacity-50"
+          className="w-full py-2 rounded-lg text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 disabled:opacity-70"
         >
           Add Balance
         </button>

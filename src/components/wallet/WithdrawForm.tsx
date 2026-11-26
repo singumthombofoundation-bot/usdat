@@ -146,7 +146,7 @@ export default function WithdrawForm({
       <button
         onClick={handleWithdraw}
         disabled={pending || value <= 0 || value > withdrawable}
-        className="w-full py-3 rounded-xl text-white text-sm font-semibold bg-accent hover:opacity-90 active:scale-[0.99] transition-all disabled:opacity-50 disabled:active:scale-100"
+        className="w-full py-3 rounded-xl text-white text-sm font-semibold bg-accent hover:opacity-90 active:scale-[0.99] transition-all disabled:opacity-70 disabled:active:scale-100"
       >
         {pending ? "Submitting..." : `Withdraw $${value.toLocaleString("en-US")}`}
       </button>

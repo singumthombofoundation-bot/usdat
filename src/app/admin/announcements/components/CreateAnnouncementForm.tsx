@@ -65,7 +65,7 @@ export default function CreateAnnouncementForm() {
         <button
           onClick={submit}
           disabled={pending}
-          className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 disabled:opacity-50 transition-colors"
+          className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 disabled:opacity-70 transition-colors"
         >
           <Plus size={13} /> {pending ? "Publishing..." : "Publish"}
         </button>

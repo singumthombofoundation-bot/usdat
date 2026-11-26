@@ -97,7 +97,7 @@ export default function WithdrawalRow({
               <button
                 onClick={() => act("PROCESSING")}
                 disabled={pending}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 disabled:opacity-50 transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 disabled:opacity-70 transition-colors"
               >
                 <Loader2 size={13} /> Process
               </button>
@@ -105,7 +105,7 @@ export default function WithdrawalRow({
             <button
               onClick={() => act("APPROVED")}
               disabled={pending}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-success/10 text-success hover:bg-success/20 disabled:opacity-50 transition-colors"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-success/10 text-success hover:bg-success/20 disabled:opacity-70 transition-colors"
             >
               <Check size={13} />
               {active === "APPROVED" ? "..." : "Approve"}
@@ -113,7 +113,7 @@ export default function WithdrawalRow({
             <button
               onClick={() => act("REJECTED")}
               disabled={pending}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-destructive/10 text-destructive hover:bg-destructive/20 disabled:opacity-50 transition-colors"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-destructive/10 text-destructive hover:bg-destructive/20 disabled:opacity-70 transition-colors"
             >
               <X size={13} />
               {active === "REJECTED" ? "..." : "Reject & refund"}

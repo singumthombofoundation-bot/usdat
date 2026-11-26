@@ -94,7 +94,7 @@ export default function ChangePasswordForm() {
         type="button"
         onClick={handleSubmit}
         disabled={pending}
-        className="w-full py-3 rounded-xl text-white text-sm font-semibold gradient-primary hover:opacity-90 active:scale-[0.99] transition-all disabled:opacity-50"
+        className="w-full py-3 rounded-xl text-white text-sm font-semibold gradient-primary hover:opacity-90 active:scale-[0.99] transition-all disabled:opacity-70"
       >
         {pending ? "Updating..." : "Update password"}
       </button>

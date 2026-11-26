@@ -110,21 +110,21 @@ export default function ReportCard({
             <button
               onClick={() => act("REVIEWED")}
               disabled={pending}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 disabled:opacity-50 transition-colors"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 disabled:opacity-70 transition-colors"
             >
               <ShieldAlert size={13} /> Reviewed
             </button>
             <button
               onClick={() => act("RESOLVED")}
               disabled={pending}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-success/10 text-success hover:bg-success/20 disabled:opacity-50 transition-colors"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-success/10 text-success hover:bg-success/20 disabled:opacity-70 transition-colors"
             >
               <Check size={13} /> Resolved
             </button>
             <button
               onClick={() => act("DISMISSED")}
               disabled={pending}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium text-muted-foreground border border-card-border hover:text-foreground disabled:opacity-50 transition-colors"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium text-muted-foreground border border-card-border hover:text-foreground disabled:opacity-70 transition-colors"
             >
               <X size={13} /> Dismiss
             </button>

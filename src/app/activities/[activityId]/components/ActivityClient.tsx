@@ -206,7 +206,7 @@ export default function ActivityClient({
   }
 
   return (
-    <div className="min-h-screen bg-muted/40 pb-40">
+    <div className="min-h-screen bg-muted/80 pb-40">
       <header className="sticky top-0 z-30 gradient-primary text-white">
         <div className="flex items-center justify-between px-4 h-12">
           <Link href="/home" className="p-1 -ml-1 rounded-full hover:bg-white/15">
@@ -435,7 +435,7 @@ export default function ActivityClient({
                     });
                   }
                 }}
-                className="w-12 text-center font-bold text-xs py-1 rounded border border-card-border bg-background focus:border-primary outline-none disabled:opacity-50"
+                className="w-12 text-center font-bold text-xs py-1 rounded border border-card-border bg-background focus:border-primary outline-none disabled:opacity-70"
               />
               <button
                 onClick={() => changeQuantity(1)}
@@ -482,7 +482,7 @@ export default function ActivityClient({
                   });
                 }
               }}
-              className="w-20 text-right font-bold text-xs py-1 px-2 rounded border border-card-border bg-background focus:border-primary outline-none disabled:opacity-50"
+              className="w-20 text-right font-bold text-xs py-1 px-2 rounded border border-card-border bg-background focus:border-primary outline-none disabled:opacity-70"
             />
           </div>
           <div className="flex items-center justify-between text-xs mb-3">
@@ -494,7 +494,7 @@ export default function ActivityClient({
           <button
             onClick={confirmParticipation}
             disabled={!canSelect || !selected || pending || total === 0 || total > user.balance}
-            className="w-full py-3 rounded-xl gradient-primary text-white text-sm font-bold shadow-lg shadow-primary/25 disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98] transition-all"
+            className="w-full py-3 rounded-xl gradient-primary text-white text-sm font-bold shadow-lg shadow-primary/25 disabled:opacity-70 disabled:pointer-events-none active:scale-[0.98] transition-all"
           >
             {participated
               ? "Already Participated"
@@ -572,7 +572,7 @@ export default function ActivityClient({
                 <p className="text-[11px] text-muted-foreground">{selected.ticketCost} ticket(s) each</p>
               </div>
             </div>
-            <div className="bg-muted/60 rounded-xl p-3 space-y-1.5 text-xs">
+            <div className="bg-muted rounded-xl p-3 space-y-1.5 text-xs">
               <div className="flex justify-between"><span className="text-muted-foreground">Quantity</span><span className="font-semibold">{quantity}</span></div>
               <div className="flex justify-between"><span className="text-muted-foreground">Ticket cost</span><span className="font-semibold">{selected.ticketCost}</span></div>
               <div className="flex justify-between border-t border-card-border pt-1.5"><span className="text-muted-foreground">Total</span><span className="font-bold text-primary">{total} tickets</span></div>
@@ -588,7 +588,7 @@ export default function ActivityClient({
               <button
                 onClick={doParticipate}
                 disabled={pending}
-                className="flex-1 py-2.5 rounded-lg gradient-primary text-white text-sm font-bold disabled:opacity-50"
+                className="flex-1 py-2.5 rounded-lg gradient-primary text-white text-sm font-bold disabled:opacity-70"
               >
                 {pending ? "Confirming..." : "Confirm"}
               </button>

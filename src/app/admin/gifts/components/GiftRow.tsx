@@ -59,10 +59,10 @@ export default function GiftRow({
       <button
         onClick={toggle}
         disabled={pending}
-        className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors disabled:opacity-50 ${
+        className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors disabled:opacity-70 ${
           gift.isActive
             ? "bg-success/10 text-success hover:bg-success/20"
-            : "bg-muted text-muted-foreground hover:bg-muted/80"
+            : "bg-muted text-muted-foreground hover:bg-muted"
         }`}
       >
         <Power size={13} />

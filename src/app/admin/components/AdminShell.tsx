@@ -211,7 +211,7 @@ export function AdminShell({
           <div className="flex gap-2">
             <Link
               href="/home"
-              className="flex-1 text-center py-2 rounded-lg text-xs font-medium bg-muted text-muted-foreground hover:bg-muted/80 transition-colors"
+              className="flex-1 text-center py-2 rounded-lg text-xs font-medium bg-muted text-muted-foreground hover:bg-muted transition-colors"
             >
               View app
             </Link>

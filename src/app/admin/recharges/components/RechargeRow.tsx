@@ -71,14 +71,14 @@ export default function RechargeRow({ recharge }: RechargeRowProps) {
           <button
             onClick={() => handleAction("APPROVED")}
             disabled={pending}
-            className="flex-1 py-2 rounded-lg text-xs font-semibold bg-success/10 text-success hover:bg-success/20 disabled:opacity-50"
+            className="flex-1 py-2 rounded-lg text-xs font-semibold bg-success/10 text-success hover:bg-success/20 disabled:opacity-70"
           >
             Approve
           </button>
           <button
             onClick={() => handleAction("CANCELLED")}
             disabled={pending}
-            className="flex-1 py-2 rounded-lg text-xs font-semibold bg-destructive/10 text-destructive hover:bg-destructive/20 disabled:opacity-50"
+            className="flex-1 py-2 rounded-lg text-xs font-semibold bg-destructive/10 text-destructive hover:bg-destructive/20 disabled:opacity-70"
           >
             Reject
           </button>

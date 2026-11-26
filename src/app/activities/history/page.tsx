@@ -34,7 +34,7 @@ export default async function ActivityHistoryPage({
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   return (
-    <div className="min-h-screen bg-muted/40 pb-8">
+    <div className="min-h-screen bg-muted/80 pb-8">
       <header className="sticky top-0 z-30 gradient-primary text-white">
         <div className="flex items-center gap-3 px-4 h-12">
           <Link href="/activities/airborne-activities" className="p-1 -ml-1 rounded-full hover:bg-white/15">

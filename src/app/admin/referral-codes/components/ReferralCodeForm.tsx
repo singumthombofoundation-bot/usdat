@@ -50,7 +50,7 @@ export default function ReferralCodeForm() {
       <button
         type="submit"
         disabled={pending || !code.trim()}
-        className="px-4 py-2 rounded-lg gradient-primary text-white text-sm font-bold disabled:opacity-50"
+        className="px-4 py-2 rounded-lg gradient-primary text-white text-sm font-bold disabled:opacity-70"
       >
         {pending ? "Creating..." : "Create Code"}
       </button>

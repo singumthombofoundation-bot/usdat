@@ -122,15 +122,15 @@ export default function ProductRow({
           <button
             onClick={() => setEditing(true)}
             disabled={pending}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 disabled:opacity-50 transition-colors"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 disabled:opacity-70 transition-colors"
           >
             <Pencil size={13} /> Edit
           </button>
           <button
             onClick={toggle}
             disabled={pending}
-            className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors disabled:opacity-50 ${
-              product.active ? "bg-success/10 text-success hover:bg-success/20" : "bg-muted text-muted-foreground hover:bg-muted/80"
+            className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors disabled:opacity-70 ${
+              product.active ? "bg-success/10 text-success hover:bg-success/20" : "bg-muted text-muted-foreground hover:bg-muted"
             }`}
           >
             <Power size={13} /> {product.active ? "Active" : "Inactive"}
@@ -234,14 +234,14 @@ export default function ProductRow({
         <button
           onClick={save}
           disabled={pending}
-          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 disabled:opacity-50 transition-colors"
+          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 disabled:opacity-70 transition-colors"
         >
           {pending ? "Saving..." : "Save changes"}
         </button>
         <button
           onClick={() => setEditing(false)}
           disabled={pending}
-          className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-muted text-muted-foreground hover:bg-muted/80 disabled:opacity-50 transition-colors"
+          className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-muted text-muted-foreground hover:bg-muted disabled:opacity-70 transition-colors"
         >
           Cancel
         </button>

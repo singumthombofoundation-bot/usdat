@@ -66,14 +66,14 @@ export default function ReferralCodeRow({ code }: ReferralCodeRowProps) {
         <button
           onClick={handleToggle}
           disabled={pending}
-          className="px-3 py-1.5 rounded-lg border border-card-border text-xs font-medium hover:bg-muted disabled:opacity-50"
+          className="px-3 py-1.5 rounded-lg border border-card-border text-xs font-medium hover:bg-muted disabled:opacity-70"
         >
           {code.active ? "Deactivate" : "Activate"}
         </button>
         <button
           onClick={handleDelete}
           disabled={pending}
-          className="px-3 py-1.5 rounded-lg border border-destructive/30 text-destructive text-xs font-medium hover:bg-destructive/5 disabled:opacity-50"
+          className="px-3 py-1.5 rounded-lg border border-destructive/30 text-destructive text-xs font-medium hover:bg-destructive/5 disabled:opacity-70"
         >
           Delete
         </button>

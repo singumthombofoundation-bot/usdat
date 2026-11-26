@@ -82,7 +82,7 @@ export default function BrandingForm({ initialLogoUrl, initialCrypto }: { initia
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg gradient-primary text-white text-sm font-bold disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg gradient-primary text-white text-sm font-bold disabled:opacity-70"
         >
           <Upload size={16} /> {pending ? "Uploading..." : "Upload Logo"}
         </button>
@@ -92,7 +92,7 @@ export default function BrandingForm({ initialLogoUrl, initialCrypto }: { initia
         <button
           onClick={handleReset}
           disabled={pending}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-destructive/10 text-destructive text-sm font-semibold hover:bg-destructive/20 disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-destructive/10 text-destructive text-sm font-semibold hover:bg-destructive/20 disabled:opacity-70"
         >
           <Trash2 size={16} /> Reset to default
         </button>
@@ -115,7 +115,7 @@ export default function BrandingForm({ initialLogoUrl, initialCrypto }: { initia
           />
         </div>
       ))}
-      <button onClick={handleSaveCrypto} disabled={pending} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg gradient-primary text-white text-sm font-bold disabled:opacity-50">
+      <button onClick={handleSaveCrypto} disabled={pending} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg gradient-primary text-white text-sm font-bold disabled:opacity-70">
         {pending ? "Saving..." : "Save Crypto Addresses"}
       </button>
     </div>

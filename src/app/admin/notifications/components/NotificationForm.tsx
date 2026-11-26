@@ -99,7 +99,7 @@ export default function AdminNotificationsForm({ users }: { users: { id: string;
       <button
         type="submit"
         disabled={pending || !title.trim() || !content.trim() || (!allUsers && !userId)}
-        className="w-full py-2.5 rounded-lg gradient-primary text-white text-sm font-bold disabled:opacity-50"
+        className="w-full py-2.5 rounded-lg gradient-primary text-white text-sm font-bold disabled:opacity-70"
       >
         {pending ? "Sending..." : "Send Notification"}
       </button>

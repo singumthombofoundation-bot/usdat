@@ -155,7 +155,7 @@ export default function ProductForm({ categories }: { categories: { id: string; 
       <button
         onClick={submit}
         disabled={pending}
-        className="mt-3 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 disabled:opacity-50 transition-colors"
+        className="mt-3 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 disabled:opacity-70 transition-colors"
       >
         <Plus size={13} /> {pending ? "Adding..." : "Add product"}
       </button>

@@ -214,7 +214,7 @@ export default function BannerForm({ initial, onDone }: BannerFormProps) {
         <button
           type="submit"
           disabled={pending || uploading || !form.imageUrl}
-          className="flex-1 py-2.5 rounded-lg gradient-primary text-white text-sm font-bold disabled:opacity-50"
+          className="flex-1 py-2.5 rounded-lg gradient-primary text-white text-sm font-bold disabled:opacity-70"
         >
           {pending ? "Saving..." : initial ? "Update Banner" : "Create Banner"}
         </button>

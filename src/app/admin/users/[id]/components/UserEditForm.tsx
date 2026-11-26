@@ -149,7 +149,7 @@ export default function UserEditForm({
               onChange={(e) => handleAvatarFile(e.target.files?.[0])}
               disabled={uploading || avatarPending}
             />
-            <div className="px-3 py-2 text-xs rounded-lg border border-card-border bg-background hover:bg-muted text-center transition-colors disabled:opacity-50">
+            <div className="px-3 py-2 text-xs rounded-lg border border-card-border bg-background hover:bg-muted text-center transition-colors disabled:opacity-70">
               {uploading || avatarPending ? "Uploading..." : "Change Avatar"}
             </div>
           </label>
@@ -248,7 +248,7 @@ export default function UserEditForm({
         />
       </div>
 
-      <div className="bg-muted/50 rounded-xl p-3 text-sm">
+      <div className="bg-muted rounded-xl p-3 text-sm">
         <p className="text-muted-foreground">Current wallet: <span className="font-semibold text-foreground">${user.balance.toLocaleString("en-US")}</span></p>
         <p className="text-muted-foreground">Frozen: <span className="font-semibold text-foreground">${user.frozenBalance.toLocaleString("en-US")}</span></p>
       </div>
@@ -264,7 +264,7 @@ export default function UserEditForm({
         <button
           type="submit"
           disabled={pending}
-          className="flex-1 py-2.5 rounded-lg gradient-primary text-white text-sm font-bold disabled:opacity-50"
+          className="flex-1 py-2.5 rounded-lg gradient-primary text-white text-sm font-bold disabled:opacity-70"
         >
           {pending ? "Saving..." : "Save Changes"}
         </button>
@@ -293,7 +293,7 @@ export default function UserEditForm({
       <button
         type="submit"
         disabled={adding}
-        className="w-full py-2.5 rounded-lg gradient-primary text-white text-sm font-bold disabled:opacity-50"
+        className="w-full py-2.5 rounded-lg gradient-primary text-white text-sm font-bold disabled:opacity-70"
       >
         {adding ? "Adding..." : "Add Balance"}
       </button>

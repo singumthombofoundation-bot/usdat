@@ -182,7 +182,7 @@ export default function UserRow({
               key={b.status}
               onClick={() => changeStatus(b.status)}
               disabled={pending}
-              className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold disabled:opacity-50 transition-colors ${b.cls}`}
+              className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold disabled:opacity-70 transition-colors ${b.cls}`}
             >
               {b.status === "SUSPENDED" ? <ShieldBan size={13} /> : b.status === "BANNED" ? <UserX size={13} /> : <ShieldCheck size={13} />}
               {b.label}
@@ -197,7 +197,7 @@ export default function UserRow({
           <button
             onClick={resetPassword}
             disabled={pending || isSelf}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/10 text-amber-600 hover:bg-amber-500/20 transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/10 text-amber-600 hover:bg-amber-500/20 transition-colors disabled:opacity-70"
           >
             <Key size={13} /> Reset Password
           </button>
@@ -211,7 +211,7 @@ export default function UserRow({
             <button
               onClick={saveScore}
               disabled={pending}
-              className="text-xs font-semibold text-primary bg-primary/10 hover:bg-primary/20 rounded-lg px-2.5 py-1 disabled:opacity-50 transition-colors"
+              className="text-xs font-semibold text-primary bg-primary/10 hover:bg-primary/20 rounded-lg px-2.5 py-1 disabled:opacity-70 transition-colors"
             >
               Set
             </button>

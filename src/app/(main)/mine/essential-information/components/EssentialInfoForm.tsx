@@ -124,7 +124,7 @@ export default function EssentialInfoForm({
         type="button"
         onClick={handleSave}
         disabled={pending}
-        className="w-full py-3 rounded-xl text-white text-sm font-semibold gradient-primary hover:opacity-90 active:scale-[0.99] transition-all disabled:opacity-50 inline-flex items-center justify-center gap-1.5"
+        className="w-full py-3 rounded-xl text-white text-sm font-semibold gradient-primary hover:opacity-90 active:scale-[0.99] transition-all disabled:opacity-70 inline-flex items-center justify-center gap-1.5"
       >
         <Save size={15} />
         {pending ? "Saving..." : "Save changes"}

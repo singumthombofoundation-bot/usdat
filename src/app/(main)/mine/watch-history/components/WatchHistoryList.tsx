@@ -41,7 +41,7 @@ export default function WatchHistoryList({
         <button
           onClick={handleClear}
           disabled={pending}
-          className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground border border-card-border rounded-lg px-3 py-1.5 hover:text-destructive hover:border-destructive/40 transition-colors disabled:opacity-50"
+          className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground border border-card-border rounded-lg px-3 py-1.5 hover:text-destructive hover:border-destructive/40 transition-colors disabled:opacity-70"
         >
           <Trash2 size={12} /> {pending ? "Clearing..." : "Clear history"}
         </button>

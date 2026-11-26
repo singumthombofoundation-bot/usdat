@@ -57,10 +57,10 @@ export default function FeaturedUsersList({ users }: { users: User[] }) {
           <button
             onClick={() => toggle(u.id, !u.isFeatured)}
             disabled={pending}
-            className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold disabled:opacity-50 transition-colors ${
+            className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold disabled:opacity-70 transition-colors ${
               u.isFeatured
                 ? "bg-primary/10 text-primary hover:bg-primary/20"
-                : "bg-muted text-muted-foreground hover:bg-muted/80"
+                : "bg-muted text-muted-foreground hover:bg-muted"
             }`}
           >
             <Star size={13} className={u.isFeatured ? "fill-primary" : ""} />

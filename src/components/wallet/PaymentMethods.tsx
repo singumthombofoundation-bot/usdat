@@ -269,7 +269,7 @@ export default function PaymentMethods({ methods }: { methods: MethodItem[] }) {
             <button
               onClick={handleAdd}
               disabled={pending}
-              className="w-full py-3 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary-dark transition-colors disabled:opacity-60 inline-flex items-center justify-center gap-1.5"
+              className="w-full py-3 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary-dark transition-colors disabled:opacity-70 inline-flex items-center justify-center gap-1.5"
             >
               <Save size={16} /> {pending ? "Saving..." : "Save"}
             </button>
