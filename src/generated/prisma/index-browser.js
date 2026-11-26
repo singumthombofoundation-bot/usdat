@@ -673,7 +673,11 @@ exports.WithdrawalStatus = exports.$Enums.WithdrawalStatus = {
 
 exports.PaymentMethodType = exports.$Enums.PaymentMethodType = {
   BANK_ACCOUNT: 'BANK_ACCOUNT',
-  ZELLE: 'ZELLE'
+  ZELLE: 'ZELLE',
+  TRC20: 'TRC20',
+  ERC20: 'ERC20',
+  ETH: 'ETH',
+  BTC: 'BTC'
 };
 
 exports.GiftType = exports.$Enums.GiftType = {

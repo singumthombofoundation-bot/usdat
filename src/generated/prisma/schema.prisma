@@ -72,6 +72,10 @@ enum WithdrawalStatus {
 enum PaymentMethodType {
   BANK_ACCOUNT
   ZELLE
+  TRC20
+  ERC20
+  ETH
+  BTC
 }
 
 enum NotificationType {

@@ -20,7 +20,7 @@ function toNumber(value: unknown): number {
   return Number(value);
 }
 
-export async function rechargeWallet(input: { amount: number; paymentMethod: string }) {
+export async function rechargeWallet(input: { amount: number; paymentMethod: string; transactionId?: string }) {
   const userId = await requireUser();
   const parsed = rechargeSchema.safeParse(input);
   if (!parsed.success) {
@@ -40,6 +40,7 @@ export async function rechargeWallet(input: { amount: number; paymentMethod: str
           userId,
           amount: parsed.data.amount,
           paymentMethod: parsed.data.paymentMethod,
+          transactionId: parsed.data.transactionId?.trim() || null,
           status: "PENDING",
         },
       });
@@ -137,13 +138,14 @@ export async function withdrawWallet(input: { amount: number; paymentMethodId: s
 }
 
 export async function addPaymentMethod(input: {
-  type: "ZELLE" | "BANK_ACCOUNT";
+  type: "ZELLE" | "BANK_ACCOUNT" | "TRC20" | "ERC20" | "ETH" | "BTC";
   zelleHandle?: string;
   bankName?: string;
   accountHolder?: string;
   accountType?: "CHECKING" | "SAVINGS";
   routingNumber?: string;
   accountNumber?: string;
+  walletAddress?: string;
 }) {
   const userId = await requireUser();
   const parsed = addPaymentMethodSchema.safeParse(input);
@@ -168,7 +170,7 @@ export async function addPaymentMethod(input: {
     details = parsed.data.zelleHandle;
     label = parsed.data.zelleHandle;
     maskedDetails = maskDetails("ZELLE", parsed.data.zelleHandle);
-  } else {
+  } else if (parsed.data.type === "BANK_ACCOUNT") {
     details = parsed.data.accountNumber;
     bankName = parsed.data.bankName;
     accountHolder = parsed.data.accountHolder;
@@ -177,6 +179,10 @@ export async function addPaymentMethod(input: {
     const last4 = parsed.data.accountNumber.replace(/\s+/g, "").slice(-4);
     label = `${parsed.data.bankName} ${parsed.data.accountType === "SAVINGS" ? "Savings" : "Checking"} (••••${last4})`;
     maskedDetails = `${parsed.data.bankName} · ${parsed.data.accountType === "SAVINGS" ? "Savings" : "Checking"} ••••${last4} · Routing ••••${parsed.data.routingNumber.slice(-4)}`;
+  } else {
+    details = parsed.data.walletAddress.trim();
+    label = `${parsed.data.type} Wallet`;
+    maskedDetails = maskDetails(parsed.data.type, details);
   }
 
   await prisma.paymentMethod.create({

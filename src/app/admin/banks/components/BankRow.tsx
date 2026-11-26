@@ -25,6 +25,7 @@ interface BankRowItem {
 
 export default function BankRow({ item }: { item: BankRowItem }) {
   const isBank = item.type === "BANK_ACCOUNT";
+  const isCrypto = ["TRC20", "ERC20", "ETH", "BTC"].includes(item.type);
 
   return (
     <div className="bg-card border border-card-border rounded-2xl p-4">
@@ -55,7 +56,7 @@ export default function BankRow({ item }: { item: BankRowItem }) {
               isBank ? "bg-accent/10 text-accent-dark" : "bg-primary/10 text-primary"
             }`}
           >
-            {isBank ? "Bank Account" : "Zelle"}
+            {isBank ? "Bank Account" : isCrypto ? `${item.type} Wallet` : "Zelle"}
           </span>
         </div>
       </div>
@@ -84,6 +85,11 @@ export default function BankRow({ item }: { item: BankRowItem }) {
               <p className="font-semibold text-foreground tracking-wide">{item.accountType || "—"}</p>
             </div>
           </>
+        ) : isCrypto ? (
+          <div className="col-span-2">
+            <p className="text-[10px] uppercase text-muted-foreground">{item.type} Address</p>
+            <p className="font-semibold text-foreground tracking-wide font-mono break-all">{item.value || item.maskedDetails}</p>
+          </div>
         ) : (
           <div className="col-span-2">
             <p className="text-[10px] uppercase text-muted-foreground">Zelle Handle</p>

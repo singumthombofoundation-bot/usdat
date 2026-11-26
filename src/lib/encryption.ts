@@ -2,7 +2,7 @@ import "server-only";
 
 import crypto from "crypto";
 
-export type PaymentType = "BANK_ACCOUNT" | "ZELLE";
+export type PaymentType = "BANK_ACCOUNT" | "ZELLE" | "TRC20" | "ERC20" | "ETH" | "BTC";
 
 function getKey(): Buffer {
   const secret = process.env.PAYMENT_ENCRYPTION_KEY || process.env.NEXTAUTH_SECRET || "";
@@ -40,6 +40,15 @@ export function maskDetails(type: PaymentType, details: string): string {
     case "BANK_ACCOUNT": {
       const last4 = details.replace(/\s+/g, "").slice(-4);
       return `Account •••• ${last4}`;
+    }
+    case "TRC20":
+    case "ERC20":
+    case "ETH":
+    case "BTC": {
+      const v = details.trim();
+      const head = v.slice(0, 6);
+      const tail = v.slice(-4);
+      return `${head}••••${tail}`;
     }
   }
 }

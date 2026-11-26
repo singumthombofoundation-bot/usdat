@@ -314,7 +314,11 @@ export type WithdrawalStatus = (typeof WithdrawalStatus)[keyof typeof Withdrawal
 
 export const PaymentMethodType: {
   BANK_ACCOUNT: 'BANK_ACCOUNT',
-  ZELLE: 'ZELLE'
+  ZELLE: 'ZELLE',
+  TRC20: 'TRC20',
+  ERC20: 'ERC20',
+  ETH: 'ETH',
+  BTC: 'BTC'
 };
 
 export type PaymentMethodType = (typeof PaymentMethodType)[keyof typeof PaymentMethodType]

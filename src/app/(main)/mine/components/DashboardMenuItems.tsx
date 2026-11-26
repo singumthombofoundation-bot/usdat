@@ -29,7 +29,7 @@ const menuItems = [
   { id: "watch-history", label: "Watch History", href: "/mine/watch-history", icon: Clock },
   { id: "activities", label: "Activities", href: "/activities/airborne-activities", icon: Gamepad2 },
   { id: "login-password", label: "Login Password", href: "/mine/login-password", icon: Lock },
-  { id: "my-bank", label: "My Bank", href: "/mine/my-bank", icon: Landmark },
+  { id: "my-bank", label: "Payment Methods", href: "/mine/my-bank", icon: Landmark },
 ];
 
 export default function DashboardMenuItems() {

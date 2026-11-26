@@ -37,7 +37,8 @@ export const profileEditSchema = z.object({
 
 export const rechargeSchema = z.object({
   amount: z.number().min(10, "Minimum recharge is $10").max(100000, "Maximum recharge is $100,000"),
-  paymentMethod: z.string().min(1, "Select a payment method"),
+  paymentMethod: z.enum(["TRC20", "ERC20", "ETH", "BTC", "BANK_TRANSFER", "OTHER"]),
+  transactionId: z.string().trim().max(200).optional().or(z.literal("")),
 });
 
 export const withdrawSchema = z.object({
@@ -75,6 +76,11 @@ export const zellePaymentSchema = z.object({
     ),
 });
 
+export const cryptoPaymentSchema = z.object({
+  type: z.enum(["TRC20", "ERC20", "ETH", "BTC"]),
+  walletAddress: z.string().trim().min(10, "Wallet address is too short").max(200, "Wallet address is too long"),
+});
+
 export const bankAccountPaymentSchema = z.object({
   type: z.literal("BANK_ACCOUNT"),
   bankName: z.string().min(2, "Bank name is required").max(100),
@@ -91,6 +97,7 @@ export const bankAccountPaymentSchema = z.object({
 export const addPaymentMethodSchema = z.discriminatedUnion("type", [
   zellePaymentSchema,
   bankAccountPaymentSchema,
+  cryptoPaymentSchema,
 ]);
 
 export const verificationSchema = z.object({

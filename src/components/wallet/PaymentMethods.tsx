@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Plus, Trash2, Star, Landmark, Mail, Save } from "lucide-react";
+import { Plus, Trash2, Star, Landmark, Mail, Save, Wallet } from "lucide-react";
 import { toast } from "@/components/ui/Toast";
 import Modal from "@/components/ui/Modal";
 import { addPaymentMethod, deletePaymentMethod, setDefaultPaymentMethod } from "@/actions/wallet";
@@ -18,25 +18,37 @@ interface MethodItem {
 const TYPE_OPTIONS = [
   { value: "BANK_ACCOUNT" as const, icon: Landmark, label: "Bank Account" },
   { value: "ZELLE" as const, icon: Mail, label: "Zelle" },
+  { value: "TRC20" as const, icon: Wallet, label: "USDT TRC20" },
+  { value: "ERC20" as const, icon: Wallet, label: "USDT ERC20" },
+  { value: "ETH" as const, icon: Wallet, label: "ETH" },
+  { value: "BTC" as const, icon: Wallet, label: "BTC" },
 ];
 
 const TYPE_ICON: Record<string, React.ComponentType<{ size?: number | string; className?: string }>> = {
   ZELLE: Mail,
   BANK_ACCOUNT: Landmark,
+  TRC20: Wallet,
+  ERC20: Wallet,
+  ETH: Wallet,
+  BTC: Wallet,
 };
+
+const CRYPTO_TYPES = ["TRC20", "ERC20", "ETH", "BTC"] as const;
+type MethodType = "ZELLE" | "BANK_ACCOUNT" | "TRC20" | "ERC20" | "ETH" | "BTC";
 
 const ROUTING_REGEX = /^[0-9]{9}$/;
 
 export default function PaymentMethods({ methods }: { methods: MethodItem[] }) {
   const router = useRouter();
   const [addOpen, setAddOpen] = useState(false);
-  const [type, setType] = useState<"ZELLE" | "BANK_ACCOUNT">("BANK_ACCOUNT");
+  const [type, setType] = useState<MethodType>("BANK_ACCOUNT");
   const [zelleHandle, setZelleHandle] = useState("");
   const [bankName, setBankName] = useState("");
   const [accountHolder, setAccountHolder] = useState("");
   const [accountType, setAccountType] = useState<"CHECKING" | "SAVINGS">("CHECKING");
   const [routingNumber, setRoutingNumber] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
+  const [walletAddress, setWalletAddress] = useState("");
   const [pending, startTransition] = useTransition();
 
   function reset() {
@@ -47,6 +59,7 @@ export default function PaymentMethods({ methods }: { methods: MethodItem[] }) {
     setAccountType("CHECKING");
     setRoutingNumber("");
     setAccountNumber("");
+    setWalletAddress("");
   }
 
   function handleAdd() {
@@ -65,32 +78,29 @@ export default function PaymentMethods({ methods }: { methods: MethodItem[] }) {
       return;
     }
 
-    if (!bankName.trim()) {
-      toast("Enter bank name", "error");
-      return;
-    }
-    if (!accountHolder.trim()) {
-      toast("Enter account holder name", "error");
-      return;
-    }
-    if (!ROUTING_REGEX.test(routingNumber.trim())) {
-      toast("Enter a valid 9-digit routing number", "error");
-      return;
-    }
-    if (!/^[0-9]{4,17}$/.test(accountNumber.trim())) {
-      toast("Enter a valid account number (4-17 digits)", "error");
+    if (type === "BANK_ACCOUNT") {
+      if (!bankName.trim()) { toast("Enter bank name", "error"); return; }
+      if (!accountHolder.trim()) { toast("Enter account holder name", "error"); return; }
+      if (!ROUTING_REGEX.test(routingNumber.trim())) { toast("Enter a valid 9-digit routing number", "error"); return; }
+      if (!/^[0-9]{4,17}$/.test(accountNumber.trim())) { toast("Enter a valid account number (4-17 digits)", "error"); return; }
+      startTransition(async () => {
+        const res = await addPaymentMethod({
+          type: "BANK_ACCOUNT",
+          bankName: bankName.trim(),
+          accountHolder: accountHolder.trim(),
+          accountType,
+          routingNumber: routingNumber.trim(),
+          accountNumber: accountNumber.trim(),
+        });
+        finishAdd(res.success, res.error);
+      });
       return;
     }
 
+    const addr = walletAddress.trim();
+    if (addr.length < 10) { toast("Enter a valid wallet address", "error"); return; }
     startTransition(async () => {
-      const res = await addPaymentMethod({
-        type: "BANK_ACCOUNT",
-        bankName: bankName.trim(),
-        accountHolder: accountHolder.trim(),
-        accountType,
-        routingNumber: routingNumber.trim(),
-        accountNumber: accountNumber.trim(),
-      });
+      const res = await addPaymentMethod({ type, walletAddress: addr });
       finishAdd(res.success, res.error);
     });
   }
@@ -220,63 +230,38 @@ export default function PaymentMethods({ methods }: { methods: MethodItem[] }) {
             <div className="space-y-3">
               <div>
                 <label className="text-xs text-muted-foreground mb-1 block">Bank Name</label>
-                <input
-                  value={bankName}
-                  onChange={(e) => setBankName(e.target.value)}
-                  placeholder="e.g. Chase Bank"
-                  className="w-full px-3 py-2 rounded-lg border border-card-border text-sm bg-card focus:border-primary outline-none"
-                />
+                <input value={bankName} onChange={(e) => setBankName(e.target.value)} placeholder="e.g. Chase Bank" className="w-full px-3 py-2 rounded-lg border border-card-border text-sm bg-card focus:border-primary outline-none" />
               </div>
               <div>
                 <label className="text-xs text-muted-foreground mb-1 block">Account Holder</label>
-                <input
-                  value={accountHolder}
-                  onChange={(e) => setAccountHolder(e.target.value)}
-                  placeholder="Name on bank account"
-                  className="w-full px-3 py-2 rounded-lg border border-card-border text-sm bg-card focus:border-primary outline-none"
-                />
+                <input value={accountHolder} onChange={(e) => setAccountHolder(e.target.value)} placeholder="Name on bank account" className="w-full px-3 py-2 rounded-lg border border-card-border text-sm bg-card focus:border-primary outline-none" />
               </div>
               <div>
                 <label className="text-xs text-muted-foreground mb-1 block">Account Type</label>
-                <select
-                  value={accountType}
-                  onChange={(e) => setAccountType(e.target.value as "CHECKING" | "SAVINGS")}
-                  className="w-full px-3 py-2 rounded-lg border border-card-border text-sm bg-card focus:border-primary outline-none"
-                >
+                <select value={accountType} onChange={(e) => setAccountType(e.target.value as "CHECKING" | "SAVINGS")} className="w-full px-3 py-2 rounded-lg border border-card-border text-sm bg-card focus:border-primary outline-none">
                   <option value="CHECKING">Checking</option>
                   <option value="SAVINGS">Savings</option>
                 </select>
               </div>
               <div>
                 <label className="text-xs text-muted-foreground mb-1 block">Routing Number</label>
-                <input
-                  value={routingNumber}
-                  onChange={(e) => setRoutingNumber(e.target.value.replace(/[^\d]/g, "").slice(0, 9))}
-                  inputMode="numeric"
-                  placeholder="9 digits"
-                  className="w-full px-3 py-2 rounded-lg border border-card-border text-sm bg-card focus:border-primary outline-none"
-                />
+                <input value={routingNumber} onChange={(e) => setRoutingNumber(e.target.value.replace(/[^\d]/g, "").slice(0, 9))} inputMode="numeric" placeholder="9 digits" className="w-full px-3 py-2 rounded-lg border border-card-border text-sm bg-card focus:border-primary outline-none" />
               </div>
               <div>
                 <label className="text-xs text-muted-foreground mb-1 block">Account Number</label>
-                <input
-                  value={accountNumber}
-                  onChange={(e) => setAccountNumber(e.target.value.replace(/[^\d]/g, ""))}
-                  inputMode="numeric"
-                  placeholder="4-17 digits"
-                  className="w-full px-3 py-2 rounded-lg border border-card-border text-sm bg-card focus:border-primary outline-none"
-                />
+                <input value={accountNumber} onChange={(e) => setAccountNumber(e.target.value.replace(/[^\d]/g, ""))} inputMode="numeric" placeholder="4-17 digits" className="w-full px-3 py-2 rounded-lg border border-card-border text-sm bg-card focus:border-primary outline-none" />
               </div>
+            </div>
+          ) : type === "ZELLE" ? (
+            <div>
+              <label className="text-xs text-muted-foreground mb-1 block">Zelle Email or Phone</label>
+              <input value={zelleHandle} onChange={(e) => setZelleHandle(e.target.value)} placeholder="e.g. emma@example.com or +15551234567" className="w-full px-3 py-2 rounded-lg border border-card-border text-sm bg-card focus:border-primary outline-none" />
             </div>
           ) : (
             <div>
-              <label className="text-xs text-muted-foreground mb-1 block">Zelle Email or Phone</label>
-              <input
-                value={zelleHandle}
-                onChange={(e) => setZelleHandle(e.target.value)}
-                placeholder="e.g. emma@example.com or +15551234567"
-                className="w-full px-3 py-2 rounded-lg border border-card-border text-sm bg-card focus:border-primary outline-none"
-              />
+              <label className="text-xs text-muted-foreground mb-1 block">{type} Wallet Address</label>
+              <input value={walletAddress} onChange={(e) => setWalletAddress(e.target.value)} placeholder={`Enter your ${type} address`} className="w-full px-3 py-2 rounded-lg border border-card-border text-sm bg-card focus:border-primary outline-none font-mono" />
+              <p className="text-[11px] text-muted-foreground mt-1.5">Double-check the network ({type}). Wrong network transfers may be lost.</p>
             </div>
           )}
 

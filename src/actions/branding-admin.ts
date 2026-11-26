@@ -4,6 +4,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import { getServerSession } from "next-auth";
 import { revalidatePath } from "next/cache";
+import { z } from "zod";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { uploadToStorage } from "@/lib/storage";
@@ -112,5 +113,43 @@ export async function resetLogo() {
     return { success: true };
   } catch {
     return { success: false, error: "Failed to reset logo" };
+  }
+}
+
+const cryptoSchema = z.object({
+  TRC20: z.string().trim().max(300).optional().or(z.literal("")),
+  ERC20: z.string().trim().max(300).optional().or(z.literal("")),
+  ETH: z.string().trim().max(300).optional().or(z.literal("")),
+  BTC: z.string().trim().max(300).optional().or(z.literal("")),
+});
+
+export async function saveCryptoAddresses(input: { TRC20?: string; ERC20?: string; ETH?: string; BTC?: string }) {
+  const admin = await requireAdmin();
+  const parsed = cryptoSchema.safeParse(input);
+  if (!parsed.success) return { success: false, error: "Invalid input" };
+
+  const map: Record<string, string> = {
+    crypto_trc20_address: parsed.data.TRC20 ?? "",
+    crypto_erc20_address: parsed.data.ERC20 ?? "",
+    crypto_eth_address: parsed.data.ETH ?? "",
+    crypto_btc_address: parsed.data.BTC ?? "",
+  };
+
+  try {
+    for (const [key, value] of Object.entries(map)) {
+      if (value) {
+        await prisma.siteSetting.upsert({ where: { key }, update: { value }, create: { key, value } });
+      } else {
+        await prisma.siteSetting.deleteMany({ where: { key } });
+      }
+    }
+    await prisma.adminAction.create({
+      data: { adminId: admin.id, action: "UPDATE_CRYPTO_ADDRESSES", entityType: "SiteSetting", entityId: "crypto_addresses", details: map },
+    });
+    revalidatePath("/admin/branding");
+    revalidatePath("/mine/recharge");
+    return { success: true };
+  } catch {
+    return { success: false, error: "Failed to save crypto addresses" };
   }
 }

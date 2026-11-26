@@ -23,7 +23,7 @@ export default async function MyBankPage() {
         <Landmark size={20} className="text-primary" /> My Bank
       </h1>
       <p className="text-xs text-muted-foreground mb-4">
-        Save your bank account or Zelle details to receive withdrawals. Details are stored securely and only masked account information is shown to you.
+        Save your bank account, Zelle, or crypto wallet (TRC20/ERC20/ETH/BTC) to receive withdrawals. Details are stored securely and only masked information is shown to you.
       </p>
       <PaymentMethods methods={methods} />
     </div>
